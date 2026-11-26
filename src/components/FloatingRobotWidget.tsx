@@ -52,6 +52,7 @@ export const FloatingRobotWidget: React.FC<FloatingRobotWidgetProps> = ({
 }) => {
   const [isExpanded, setIsExpanded] = useState(true);
   const [isDismissed, setIsDismissed] = useState(false);
+  const [isInteracting, setIsInteracting] = useState(false);
   const [widgetView, setWidgetView] = useState<'robots' | 'jhonPerck' | 'marketGains'>('robots');
   const flashSale = useFlashSale();
 
@@ -68,6 +69,19 @@ export const FloatingRobotWidget: React.FC<FloatingRobotWidgetProps> = ({
 
   const manualRecognitionRef = useRef<any>(null);
   const synthRef = useRef<SpeechSynthesis | null>(null);
+
+  // Minimiza automaticamente depois de 5 segundos quando aberto sem interação ativa
+  useEffect(() => {
+    if (!isExpanded || isDismissed || isInteracting || isListening || isSpeaking || textInput.trim().length > 0) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setIsExpanded(false);
+    }, 5000);
+
+    return () => window.clearTimeout(timer);
+  }, [isExpanded, isDismissed, isInteracting, isListening, isSpeaking, textInput]);
 
   // Market Gains & Best Paying Banks Data (anteriormente flutuante na tela principal)
   const topGainingCrypto =
@@ -379,12 +393,15 @@ export const FloatingRobotWidget: React.FC<FloatingRobotWidgetProps> = ({
     return (
       <button
         type="button"
-        onClick={() => setIsDismissed(false)}
-        className="fixed bottom-4 right-4 z-50 p-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-black shadow-2xl transition-transform hover:scale-110 flex items-center gap-1.5 text-xs font-black"
+        onClick={() => {
+          setIsDismissed(false);
+          setIsExpanded(true);
+        }}
+        className="fixed bottom-3 right-3 z-50 px-2.5 py-1.5 rounded-full bg-amber-500 hover:bg-amber-400 text-black shadow-xl transition-transform hover:scale-105 flex items-center gap-1.5 text-[10px] font-black"
         title="Restaurar Central de Robôs + Jhon Perck"
       >
-        <Animated3DRobotIcon size={26} showHoloRing={false} />
-        <span>Robôs + Jhon Perck</span>
+        <Animated3DRobotIcon size={20} showHoloRing={false} />
+        <span>Robôs</span>
       </button>
     );
   }
@@ -392,38 +409,35 @@ export const FloatingRobotWidget: React.FC<FloatingRobotWidgetProps> = ({
   return (
     <aside
       aria-label="Central Flutuante de Robôs IA, Jhon Perck e Moedas"
-      className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end pointer-events-none select-none"
+      className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-50 flex flex-col items-end pointer-events-none select-none"
     >
       {isExpanded ? (
-        <div className="pointer-events-auto w-[340px] sm:w-[400px] bg-neutral-950/95 backdrop-blur-xl border-2 border-amber-500/70 rounded-3xl shadow-[0_0_50px_rgba(245,158,11,0.35)] overflow-hidden transition-all animate-in slide-in-from-bottom-4 duration-300">
-          {/* Header */}
-          <div className="relative bg-gradient-to-r from-amber-950/80 via-neutral-900/90 to-cyan-950/80 p-3.5 border-b border-amber-500/30">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <div className="relative w-12 h-12 rounded-2xl overflow-hidden border-2 border-cyan-400/80 shadow-xl bg-neutral-950 flex items-center justify-center shrink-0">
+        <div
+          onMouseEnter={() => setIsInteracting(true)}
+          onMouseLeave={() => setIsInteracting(false)}
+          onPointerDown={() => setIsInteracting(true)}
+          className="pointer-events-auto w-[250px] sm:w-[275px] bg-neutral-950/95 backdrop-blur-xl border border-amber-500/70 rounded-2xl shadow-[0_0_30px_rgba(245,158,11,0.28)] overflow-hidden transition-all animate-in slide-in-from-bottom-3 duration-200"
+        >
+          {/* Header Compacto */}
+          <div className="relative bg-gradient-to-r from-amber-950/80 via-neutral-900/90 to-cyan-950/80 p-2.5 border-b border-amber-500/30">
+            <div className="flex items-center justify-between gap-1.5">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="relative w-8 h-8 rounded-xl overflow-hidden border border-cyan-400/80 shadow bg-neutral-950 flex items-center justify-center shrink-0">
                   <Animated3DRobotIcon
-                    size={46}
+                    size={30}
                     isSpeaking={isSpeaking}
                     isListening={isListening}
                     showHoloRing={true}
                   />
                 </div>
 
-                <div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="px-1.5 py-0.5 rounded bg-amber-500 text-black text-[9px] font-black uppercase tracking-wider">
-                      IA ONLINE
-                    </span>
-                    <span className="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[9px] font-mono border border-cyan-500/30">
-                      CENTRAL UNIFICADA
-                    </span>
-                  </div>
-                  <h3 className="text-sm font-black text-white leading-tight mt-0.5 flex items-center gap-1">
-                    CENTRAL DE ROBÔS IA
-                    <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <div className="min-w-0">
+                  <h3 className="text-xs font-black text-white leading-tight flex items-center gap-1 truncate">
+                    ROBÔS IA
+                    <Sparkles className="w-3 h-3 text-amber-400 shrink-0" />
                   </h3>
-                  <p className="text-[10px] text-neutral-300 font-medium">
-                    Robôs • Jhon Perck 3D • Moedas & Bancos
+                  <p className="text-[9px] text-neutral-300 font-medium truncate">
+                    Jhon Perck • Moedas • Bancos
                   </p>
                 </div>
               </div>
@@ -431,270 +445,251 @@ export const FloatingRobotWidget: React.FC<FloatingRobotWidgetProps> = ({
               <div className="flex items-center gap-1 shrink-0">
                 <button
                   type="button"
-                  onClick={() => setIsExpanded(false)}
-                  className="p-1.5 rounded-lg bg-neutral-900/80 hover:bg-neutral-800 text-neutral-400 hover:text-white transition-colors"
-                  title="Minimizar aba flutuante"
+                  onClick={() => {
+                    setIsInteracting(false);
+                    setIsExpanded(false);
+                  }}
+                  className="p-1 rounded-md bg-neutral-900/80 hover:bg-neutral-800 text-neutral-400 hover:text-white transition-colors"
+                  title="Minimizar"
                 >
-                  <ChevronDown className="w-4 h-4" />
+                  <ChevronDown className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => setIsDismissed(true)}
-                  className="p-1.5 rounded-lg bg-neutral-900/80 hover:bg-red-950/80 text-neutral-400 hover:text-red-400 transition-colors"
+                  onClick={() => {
+                    setIsInteracting(false);
+                    setIsDismissed(true);
+                  }}
+                  className="p-1 rounded-md bg-neutral-900/80 hover:bg-red-950/80 text-neutral-400 hover:text-red-400 transition-colors"
                   title="Ocultar"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
 
-            {/* 3 Abas internas unificadas: Robôs IA | Jhon Perck 3D | Moedas & Bancos */}
-            <div className="mt-3 grid grid-cols-3 gap-1 p-1 rounded-xl bg-black/50 border border-neutral-800">
+            {/* 3 Abas internas compactas: Robôs | Jhon Perck | Paga Mais */}
+            <div className="mt-2 grid grid-cols-3 gap-1 p-0.5 rounded-lg bg-black/50 border border-neutral-800">
               <button
                 type="button"
                 onClick={() => setWidgetView('robots')}
-                className={`py-1.5 px-1.5 rounded-lg text-[11px] font-black flex items-center justify-center gap-1 transition-all ${
+                className={`py-1 px-1 rounded-md text-[10px] font-black flex items-center justify-center gap-1 transition-all ${
                   widgetView === 'robots'
-                    ? 'bg-amber-500 text-black shadow-md'
+                    ? 'bg-amber-500 text-black shadow'
                     : 'text-neutral-300 hover:text-white hover:bg-neutral-900'
                 }`}
               >
-                <Bot className="w-3.5 h-3.5 shrink-0" />
+                <Bot className="w-3 h-3 shrink-0" />
                 <span>Robôs</span>
               </button>
               <button
                 type="button"
                 onClick={() => setWidgetView('jhonPerck')}
-                className={`py-1.5 px-1.5 rounded-lg text-[11px] font-black flex items-center justify-center gap-1 transition-all ${
+                className={`py-1 px-1 rounded-md text-[10px] font-black flex items-center justify-center gap-1 transition-all ${
                   widgetView === 'jhonPerck'
-                    ? 'bg-cyan-400 text-black shadow-md'
+                    ? 'bg-cyan-400 text-black shadow'
                     : 'text-cyan-300 hover:text-white hover:bg-neutral-900'
                 }`}
               >
-                <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                <span>Jhon Perck</span>
+                <Sparkles className="w-3 h-3 shrink-0" />
+                <span className="truncate">Perck</span>
               </button>
               <button
                 type="button"
                 onClick={() => setWidgetView('marketGains')}
-                className={`py-1.5 px-1.5 rounded-lg text-[11px] font-black flex items-center justify-center gap-1 transition-all ${
+                className={`py-1 px-1 rounded-md text-[10px] font-black flex items-center justify-center gap-1 transition-all ${
                   widgetView === 'marketGains'
-                    ? 'bg-emerald-500 text-black shadow-md'
+                    ? 'bg-emerald-500 text-black shadow'
                     : 'text-emerald-300 hover:text-white hover:bg-neutral-900'
                 }`}
               >
-                <Coins className="w-3.5 h-3.5 shrink-0" />
-                <span>Paga Mais</span>
+                <Coins className="w-3 h-3 shrink-0" />
+                <span className="truncate">Paga+</span>
               </button>
             </div>
           </div>
 
-          {/* VIEW 1: LISTA UNIFICADA DE TODOS OS ROBÔS */}
+          {/* VIEW 1: LISTA COMPACTA DE ROBÔS */}
           {widgetView === 'robots' && (
-            <div className="p-3.5 space-y-2 max-h-[65vh] overflow-y-auto">
-              {/* MOEDA E BANCO QUE PAGA MAIS (INTEGRADO AQUI) */}
+            <div className="p-2.5 space-y-1.5 max-h-[42vh] overflow-y-auto">
+              {/* MOEDA E BANCO QUE PAGA MAIS */}
               <button
                 type="button"
                 onClick={() => setWidgetView('marketGains')}
-                className="w-full p-2.5 rounded-2xl flex items-center justify-between text-left transition-all border bg-gradient-to-r from-emerald-950/70 to-neutral-900 border-emerald-500/50 hover:border-emerald-400 group"
+                className="w-full p-2 rounded-xl flex items-center justify-between text-left transition-all border bg-gradient-to-r from-emerald-950/70 to-neutral-900 border-emerald-500/50 hover:border-emerald-400 group"
               >
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-400 flex items-center justify-center shrink-0">
-                    <Coins className="w-5 h-5" />
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-400 flex items-center justify-center shrink-0">
+                    <Coins className="w-3.5 h-3.5" />
                   </div>
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-black text-emerald-300 group-hover:text-white transition-colors">
-                        Moeda & Banco que Paga Mais
-                      </span>
-                    </div>
-                    <p className="text-[10px] text-neutral-300 font-mono">
-                      {topPayingBank.bankName} ({topPayingBank.ratePercentCdi}% CDI) · {topGainingCrypto.symbol} +{topGainingCrypto.change24h}%
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-black text-emerald-300 group-hover:text-white transition-colors block truncate">
+                      Moeda & Banco Paga Mais
+                    </span>
+                    <p className="text-[9px] text-neutral-300 font-mono truncate">
+                      {topPayingBank.ratePercentCdi}% CDI · {topGainingCrypto.symbol} +{topGainingCrypto.change24h}%
                     </p>
                   </div>
                 </div>
-                <span className="text-emerald-400 font-black text-xs group-hover:translate-x-1 transition-transform">
-                  →
-                </span>
+                <span className="text-emerald-400 font-black text-[11px] shrink-0">→</span>
               </button>
 
               {/* ROBÔ JHON PERCK 3D */}
               <button
                 type="button"
                 onClick={() => setWidgetView('jhonPerck')}
-                className="w-full p-2.5 rounded-2xl flex items-center justify-between text-left transition-all border bg-gradient-to-r from-cyan-950/70 to-neutral-900 border-cyan-500/50 hover:border-cyan-400 group"
+                className="w-full p-2 rounded-xl flex items-center justify-between text-left transition-all border bg-gradient-to-r from-cyan-950/70 to-neutral-900 border-cyan-500/50 hover:border-cyan-400 group"
               >
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-cyan-950 border border-cyan-400/60 flex items-center justify-center overflow-hidden shrink-0">
-                    <Animated3DRobotIcon size={34} showHoloRing={true} />
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="w-7 h-7 rounded-lg bg-cyan-950 border border-cyan-400/60 flex items-center justify-center overflow-hidden shrink-0">
+                    <Animated3DRobotIcon size={26} showHoloRing={false} />
                   </div>
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-black text-cyan-300 group-hover:text-white transition-colors">
-                        Robô Jhon Perck 3D
-                      </span>
-                      <span className="px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-200 text-[9px] font-bold border border-cyan-500/30">
-                        Holograma
-                      </span>
-                    </div>
-                    <p className="text-[10px] text-neutral-300">
-                      Voz manual, ações do mundo e comandos diretos
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-black text-cyan-300 group-hover:text-white transition-colors block truncate">
+                      Robô Jhon Perck 3D
+                    </span>
+                    <p className="text-[9px] text-neutral-300 truncate">
+                      Voz manual e comandos diretos
                     </p>
                   </div>
                 </div>
-                <span className="text-cyan-300 font-black text-xs group-hover:translate-x-1 transition-transform">
-                  →
-                </span>
+                <span className="text-cyan-300 font-black text-[11px] shrink-0">→</span>
               </button>
 
               {/* AÇÕES DO MUNDO & CORRETAGEM */}
               <button
                 type="button"
                 onClick={() => onNavigateTab('walletsAndStocks')}
-                className={`w-full p-2.5 rounded-2xl flex items-center justify-between text-left transition-all border group ${
+                className={`w-full p-2 rounded-xl flex items-center justify-between text-left transition-all border group ${
                   currentTab === 'walletsAndStocks'
-                    ? 'bg-gradient-to-r from-emerald-500/25 to-teal-500/10 border-emerald-400 shadow-md ring-1 ring-emerald-400'
+                    ? 'bg-gradient-to-r from-emerald-500/25 to-teal-500/10 border-emerald-400'
                     : 'bg-neutral-900 hover:bg-neutral-800 border-neutral-800 hover:border-emerald-500/50'
                 }`}
               >
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-black flex items-center justify-center font-black shrink-0">
-                    <Globe2 className="w-5 h-5" />
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-emerald-500 to-teal-400 text-black flex items-center justify-center font-black shrink-0">
+                    <Globe2 className="w-3.5 h-3.5" />
                   </div>
-                  <div>
-                    <span className="text-xs font-black text-white group-hover:text-emerald-400 transition-colors block">
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-black text-white group-hover:text-emerald-400 transition-colors block truncate">
                       Ações do Mundo & Corretagem
                     </span>
-                    <p className="text-[10px] text-neutral-400">
-                      Alavancagem 1 semana + ranking de corretoras
+                    <p className="text-[9px] text-neutral-400 truncate">
+                      Alavancagem 1 semana + corretoras
                     </p>
                   </div>
                 </div>
-                <span className="text-emerald-400 font-black text-xs group-hover:translate-x-1 transition-transform">
-                  →
-                </span>
+                <span className="text-emerald-400 font-black text-[11px] shrink-0">→</span>
               </button>
 
               {/* ROBÔ LOTERIA CAIXA IA */}
               <button
                 type="button"
                 onClick={() => onNavigateTab('caixaRobot')}
-                className={`w-full p-2.5 rounded-2xl flex items-center justify-between text-left transition-all border group ${
+                className={`w-full p-2 rounded-xl flex items-center justify-between text-left transition-all border group ${
                   currentTab === 'caixaRobot'
-                    ? 'bg-gradient-to-r from-amber-500/25 to-yellow-500/10 border-amber-400 shadow-md ring-1 ring-amber-400'
+                    ? 'bg-gradient-to-r from-amber-500/25 to-yellow-500/10 border-amber-400'
                     : 'bg-neutral-900 hover:bg-neutral-800 border-neutral-800 hover:border-amber-500/50'
                 }`}
               >
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-400 text-black flex items-center justify-center font-black shrink-0">
-                    <Bot className="w-5 h-5" />
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-amber-500 to-yellow-400 text-black flex items-center justify-center font-black shrink-0">
+                    <Bot className="w-3.5 h-3.5" />
                   </div>
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-black text-white group-hover:text-amber-400 transition-colors">
-                        Robô Loteria Caixa IA
-                      </span>
-                      <span className="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 text-[9px] font-bold border border-amber-500/30">
-                        Fibonacci
-                      </span>
-                    </div>
-                    <p className="text-[10px] text-neutral-400">
-                      Análise dos últimos 10 concursos + probabilidade
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-black text-white group-hover:text-amber-400 transition-colors block truncate">
+                      Robô Loteria Caixa IA
+                    </span>
+                    <p className="text-[9px] text-neutral-400 truncate">
+                      10 concursos + Fibonacci
                     </p>
                   </div>
                 </div>
-                <span className="text-amber-400 font-black text-xs group-hover:translate-x-1 transition-transform">
-                  →
-                </span>
+                <span className="text-amber-400 font-black text-[11px] shrink-0">→</span>
               </button>
 
               {/* ROBÔ TRADER IA PRO */}
               <button
                 type="button"
                 onClick={() => onNavigateTab('tradingRobot')}
-                className={`w-full p-2.5 rounded-2xl flex items-center justify-between text-left transition-all border group ${
+                className={`w-full p-2 rounded-xl flex items-center justify-between text-left transition-all border group ${
                   currentTab === 'tradingRobot'
-                    ? 'bg-gradient-to-r from-emerald-500/25 to-green-500/10 border-emerald-400 shadow-md ring-1 ring-emerald-400'
+                    ? 'bg-gradient-to-r from-emerald-500/25 to-green-500/10 border-emerald-400'
                     : 'bg-neutral-900 hover:bg-neutral-800 border-neutral-800 hover:border-emerald-500/50'
                 }`}
               >
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-green-400 text-black flex items-center justify-center font-black shrink-0">
-                    <TrendingUp className="w-5 h-5" />
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-emerald-500 to-green-400 text-black flex items-center justify-center font-black shrink-0">
+                    <TrendingUp className="w-3.5 h-3.5" />
                   </div>
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-black text-white group-hover:text-emerald-400 transition-colors">
-                        Robô Trader IA Pro
-                      </span>
-                      <span className="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold border border-emerald-500/30">
-                        5 Velas M1
-                      </span>
-                    </div>
-                    <p className="text-[10px] text-neutral-400">
-                      Análise 5 candles: SUBIR ou DESCER (R$ 150)
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-black text-white group-hover:text-emerald-400 transition-colors block truncate">
+                      Robô Trader IA Pro
+                    </span>
+                    <p className="text-[9px] text-neutral-400 truncate">
+                      5 Velas M1 • Senha do Adm
                     </p>
                   </div>
                 </div>
-                <span className="text-emerald-400 font-black text-xs group-hover:translate-x-1 transition-transform">
-                  →
-                </span>
+                <span className="text-emerald-400 font-black text-[11px] shrink-0">→</span>
               </button>
 
-              {onOpenVideoDemo && (
+              <div className="flex items-center gap-1.5 pt-0.5">
+                {onOpenVideoDemo && (
+                  <button
+                    type="button"
+                    onClick={onOpenVideoDemo}
+                    className="flex-1 py-1.5 px-2 rounded-lg bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-extrabold text-[10px] flex items-center justify-center gap-1 shadow"
+                  >
+                    <Play className="w-3 h-3 fill-white shrink-0" />
+                    <span>Vídeos</span>
+                  </button>
+                )}
+
                 <button
                   type="button"
-                  onClick={onOpenVideoDemo}
-                  className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-extrabold text-[11px] flex items-center justify-center gap-1.5 shadow-md"
+                  onClick={onOpenPackages}
+                  className="flex-1 py-1.5 px-2 bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-black font-extrabold text-[10px] rounded-lg shadow flex items-center justify-center gap-1"
                 >
-                  <Play className="w-3.5 h-3.5 fill-white" />
-                  <span>Assistir Vídeos de Demonstração</span>
+                  <Crown className="w-3 h-3 shrink-0" />
+                  <span>VIP {flashSale.formatCurrency(flashSale.currentPrice)}</span>
                 </button>
-              )}
-
-              <button
-                type="button"
-                onClick={onOpenPackages}
-                className="w-full py-2.5 px-3 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-400 hover:to-yellow-300 text-black font-extrabold text-xs rounded-xl shadow-lg flex items-center justify-center gap-2"
-              >
-                <Crown className="w-4 h-4" />
-                <span>Desbloquear Pacote VIP ({flashSale.formatCurrency(flashSale.currentPrice)})</span>
-              </button>
+              </div>
             </div>
           )}
 
-          {/* VIEW 2: ROBÔ JHON PERCK 3D INTEGRADO NA MESMA ABA FLUTUANTE */}
+          {/* VIEW 2: ROBÔ JHON PERCK 3D COMPACTO */}
           {widgetView === 'jhonPerck' && (
-            <div className="space-y-2.5 pb-3">
-              <div className="px-3.5 pt-2.5 flex items-center justify-between text-[10px] font-mono">
-                <span className="text-cyan-300 flex items-center gap-1">
-                  <Radio className="w-3 h-3 text-cyan-400" />
-                  {isListening ? 'OUVINDO VOCÊ...' : 'MODO MANUAL • APERTE P/ FALAR'}
+            <div className="space-y-2 pb-2.5">
+              <div className="px-2.5 pt-2 flex items-center justify-between text-[9px] font-mono">
+                <span className="text-cyan-300 flex items-center gap-1 truncate">
+                  <Radio className="w-3 h-3 text-cyan-400 shrink-0" />
+                  {isListening ? 'OUVINDO...' : 'MODO MANUAL'}
                 </span>
 
                 <button
                   type="button"
                   onClick={() => setSpeakerEnabled((prev) => !prev)}
-                  className="px-2 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 flex items-center gap-1 transition-colors"
+                  className="px-1.5 py-0.5 rounded bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 flex items-center gap-1 transition-colors"
                   title={speakerEnabled ? 'Silenciar voz' : 'Ativar voz'}
                 >
                   {speakerEnabled ? (
                     <>
-                      <Volume2 className="w-3.5 h-3.5 text-emerald-400" />
-                      <span className="text-emerald-400">Voz ON</span>
+                      <Volume2 className="w-3 h-3 text-emerald-400" />
+                      <span className="text-emerald-400">ON</span>
                     </>
                   ) : (
                     <>
-                      <VolumeX className="w-3.5 h-3.5 text-neutral-500" />
-                      <span>Voz OFF</span>
+                      <VolumeX className="w-3 h-3 text-neutral-500" />
+                      <span>OFF</span>
                     </>
                   )}
                 </button>
               </div>
 
-              <div className="relative w-full h-44 bg-gradient-to-b from-neutral-950 via-neutral-900/90 to-neutral-950 overflow-hidden border-y border-neutral-800">
+              <div className="relative w-full h-28 bg-gradient-to-b from-neutral-950 via-neutral-900/90 to-neutral-950 overflow-hidden border-y border-neutral-800">
                 <JhonPerck3DViewer
-                  size="medium"
+                  size="small"
                   className="w-full h-full border-none bg-transparent"
                   isSpeaking={isSpeaking}
                   isListening={isListening}
@@ -711,7 +706,7 @@ export const FloatingRobotWidget: React.FC<FloatingRobotWidgetProps> = ({
                 />
               </div>
 
-              <div className="px-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[10px]">
+              <div className="px-2.5 flex items-center gap-1 overflow-x-auto no-scrollbar text-[9px]">
                 <button
                   type="button"
                   onClick={() =>
@@ -719,121 +714,111 @@ export const FloatingRobotWidget: React.FC<FloatingRobotWidgetProps> = ({
                       'analisar ações do mundo com 100% de probabilidade em 1 semana e melhor corretora taxa zero'
                     )
                   }
-                  className="shrink-0 px-2.5 py-1 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 font-semibold flex items-center gap-1 transition-colors"
+                  className="shrink-0 px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 font-semibold flex items-center gap-1"
                 >
-                  <Globe2 className="w-3 h-3 text-emerald-400" />
-                  Ações do Mundo
+                  <Globe2 className="w-2.5 h-2.5 text-emerald-400" />
+                  Ações
                 </button>
                 <button
                   type="button"
                   onClick={() => handleExecuteOrder('qual banco paga mais e qual investimento dá mais lucro')}
-                  className="shrink-0 px-2.5 py-1 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-medium flex items-center gap-1 transition-colors"
+                  className="shrink-0 px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-medium flex items-center gap-1"
                 >
-                  <Building2 className="w-3 h-3" />
-                  Melhor Banco
+                  <Building2 className="w-2.5 h-2.5" />
+                  Bancos
                 </button>
                 <button
                   type="button"
                   onClick={() => handleExecuteOrder('qual moeda tá subindo na bolsa com mais ganho')}
-                  className="shrink-0 px-2.5 py-1 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-medium flex items-center gap-1 transition-colors"
+                  className="shrink-0 px-2 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-medium flex items-center gap-1"
                 >
-                  <Coins className="w-3 h-3" />
-                  Moedas em Alta
+                  <Coins className="w-2.5 h-2.5" />
+                  Moedas
                 </button>
               </div>
 
-              <div className="px-3">
-                <div className="p-2.5 rounded-xl bg-neutral-900/90 border border-neutral-800 text-[11px] text-neutral-200 leading-relaxed max-h-24 overflow-y-auto">
+              <div className="px-2.5">
+                <div className="p-2 rounded-lg bg-neutral-900/90 border border-neutral-800 text-[10px] text-neutral-200 leading-snug max-h-16 overflow-y-auto">
                   {statusMessage}
                 </div>
               </div>
 
-              <div className="px-3">
+              <div className="px-2.5">
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
                     if (textInput.trim()) handleExecuteOrder(textInput);
                   }}
-                  className="flex items-center gap-1.5"
+                  className="flex items-center gap-1"
                 >
                   <input
                     type="text"
                     value={textInput}
                     onChange={(e) => setTextInput(e.target.value)}
-                    placeholder="Dê sua ordem ao Jhon Perck..."
-                    className="flex-1 px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-700 focus:border-cyan-400 text-xs text-white placeholder-neutral-500 outline-none"
+                    placeholder="Ordem ao Jhon Perck..."
+                    className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 focus:border-cyan-400 text-[11px] text-white placeholder-neutral-500 outline-none"
                   />
 
                   <button
                     type="button"
                     onClick={toggleListening}
-                    className={`p-2 rounded-xl transition-all border flex items-center gap-1 px-2.5 font-mono text-xs ${
+                    className={`p-1.5 rounded-lg transition-all border flex items-center justify-center shrink-0 ${
                       isListening
                         ? 'bg-red-500/30 text-red-200 border-red-500'
                         : 'bg-cyan-500/20 text-cyan-300 border-cyan-500/50 hover:bg-cyan-500/30'
                     }`}
                     title={isListening ? 'Parar microfone' : 'Aperte para falar'}
                   >
-                    <Mic className="w-4 h-4" />
-                    <span className="font-bold hidden sm:inline">{isListening ? 'Ouvindo' : 'Falar'}</span>
+                    <Mic className="w-3.5 h-3.5" />
                   </button>
 
                   <button
                     type="submit"
                     disabled={!textInput.trim()}
-                    className="p-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 disabled:opacity-40 text-black font-black transition-all"
+                    className="p-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 disabled:opacity-40 text-black font-black transition-all shrink-0"
                     title="Enviar ordem"
                   >
-                    <Send className="w-4 h-4" />
+                    <Send className="w-3.5 h-3.5" />
                   </button>
                 </form>
               </div>
             </div>
           )}
 
-          {/* VIEW 3: MOEDAS & BANCOS QUE PAGAM MAIS (INTEGRADO DENTRO DO FLUTUANTE DOS ROBÔS) */}
+          {/* VIEW 3: MOEDAS & BANCOS QUE PAGAM MAIS (COMPACTO) */}
           {widgetView === 'marketGains' && (
-            <div className="p-3.5 space-y-2.5 max-h-[65vh] overflow-y-auto">
+            <div className="p-2.5 space-y-1.5 max-h-[42vh] overflow-y-auto">
               {marketGainCards.map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => onNavigateTab(item.targetTab)}
-                  className="w-full text-left p-3 rounded-2xl bg-neutral-900/90 hover:bg-neutral-800 border border-neutral-800 hover:border-emerald-500/50 transition-all space-y-1.5 group"
+                  className="w-full text-left p-2 rounded-xl bg-neutral-900/90 hover:bg-neutral-800 border border-neutral-800 hover:border-emerald-500/50 transition-all space-y-1 group"
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center justify-between gap-1.5">
                     <span
-                      className={`px-2 py-0.5 rounded-md text-[9px] font-mono font-bold border uppercase tracking-wider ${item.badgeClass}`}
+                      className={`px-1.5 py-0.5 rounded text-[8px] font-mono font-bold border uppercase tracking-wider truncate ${item.badgeClass}`}
                     >
                       {item.badge}
                     </span>
-                    <span className={`font-mono font-black text-xs flex items-center gap-0.5 shrink-0 ${item.gainColor}`}>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    <span className={`font-mono font-black text-[10px] flex items-center gap-0.5 shrink-0 ${item.gainColor}`}>
+                      <ArrowUpRight className="w-3 h-3" />
                       {item.gainText}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <div className="p-1.5 rounded-lg bg-neutral-950 border border-neutral-800 shrink-0">
+                  <div className="flex items-center gap-1.5">
+                    <div className="p-1 rounded-md bg-neutral-950 border border-neutral-800 shrink-0">
                       {item.icon}
                     </div>
                     <div className="min-w-0">
-                      <h4 className="font-black text-xs text-white group-hover:text-emerald-300 transition-colors truncate">
+                      <h4 className="font-black text-[11px] text-white group-hover:text-emerald-300 transition-colors truncate">
                         {item.title}
                       </h4>
-                      <p className="text-[11px] font-semibold text-neutral-200 truncate">
+                      <p className="text-[10px] font-semibold text-neutral-300 truncate">
                         {item.headline}
                       </p>
                     </div>
-                  </div>
-
-                  <p className="text-[10px] text-neutral-400 leading-snug">
-                    {item.subtext}
-                  </p>
-
-                  <div className="pt-1 border-t border-neutral-800/80 flex items-center justify-between text-[10px] font-bold text-emerald-400">
-                    <span>{item.actionLabel}</span>
-                    <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </button>
               ))}
@@ -841,40 +826,31 @@ export const FloatingRobotWidget: React.FC<FloatingRobotWidgetProps> = ({
           )}
 
           {/* Bottom Micro Footer */}
-          <div className="px-4 py-2 bg-neutral-900/90 border-t border-neutral-800 flex items-center justify-between text-[10px] text-neutral-400">
-            <span className="flex items-center gap-1">
-              Chave PIX: <strong className="text-amber-300 font-mono">{pixKey}</strong>
+          <div className="px-2.5 py-1.5 bg-neutral-900/90 border-t border-neutral-800 flex items-center justify-between text-[9px] text-neutral-400">
+            <span className="truncate">
+              PIX: <strong className="text-amber-300 font-mono">{pixKey}</strong>
             </span>
-            <span className="text-emerald-400 font-semibold flex items-center gap-1">
-              <ShieldCheck className="w-3 h-3" /> 100% Online
+            <span className="text-emerald-400 font-semibold flex items-center gap-0.5 shrink-0">
+              <ShieldCheck className="w-3 h-3" /> Online
             </span>
           </div>
         </div>
       ) : (
-        /* MINIMIZED FLOATING TRIGGER */
-        <div className="pointer-events-auto flex items-center gap-2 group">
-          <div
-            onClick={() => setIsExpanded(true)}
-            className="cursor-pointer hidden sm:flex items-center gap-2 py-2 px-3.5 rounded-2xl bg-neutral-950/90 backdrop-blur-md border border-cyan-500/50 shadow-2xl text-xs font-bold text-white hover:scale-105 transition-all"
-          >
-            <span>Central de Robôs + <strong className="text-cyan-300">Jhon Perck</strong></span>
+        /* MINIMIZED COMPACT FLOATING TRIGGER */
+        <button
+          type="button"
+          onClick={() => setIsExpanded(true)}
+          className="pointer-events-auto relative p-1 rounded-2xl bg-gradient-to-tr from-amber-500 via-yellow-400 to-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.45)] hover:scale-110 active:scale-95 transition-all cursor-pointer"
+          title="Abrir Central de Robôs IA, Jhon Perck e Moedas"
+        >
+          <div className="w-11 h-11 rounded-xl overflow-hidden bg-neutral-950 border border-neutral-900 flex items-center justify-center">
+            <Animated3DRobotIcon size={38} isSpeaking={isSpeaking} isListening={isListening} showHoloRing={false} />
           </div>
 
-          <button
-            type="button"
-            onClick={() => setIsExpanded(true)}
-            className="relative p-1.5 rounded-3xl bg-gradient-to-tr from-amber-500 via-yellow-400 to-cyan-400 shadow-[0_0_35px_rgba(6,182,212,0.5)] hover:scale-110 active:scale-95 transition-all cursor-pointer"
-            title="Abrir Central de Robôs IA, Jhon Perck e Moedas"
-          >
-            <div className="w-16 h-16 rounded-[20px] overflow-hidden bg-neutral-950 border-2 border-neutral-900 flex items-center justify-center">
-              <Animated3DRobotIcon size={58} isSpeaking={isSpeaking} isListening={isListening} showHoloRing={true} />
-            </div>
-
-            <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-black/95 text-cyan-300 border border-cyan-400/60 text-[9px] font-black uppercase tracking-wider whitespace-nowrap shadow-md">
-              ROBÔS IA
-            </span>
-          </button>
-        </div>
+          <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full bg-black/95 text-cyan-300 border border-cyan-400/60 text-[8px] font-black uppercase tracking-wider whitespace-nowrap shadow">
+            ROBÔS
+          </span>
+        </button>
       )}
     </aside>
   );

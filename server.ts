@@ -4126,21 +4126,6 @@ app.post('/api/ai/jhon-perck-chat', async (req, res) => {
   ) {
     detectedCommand = { action: 'navigate', tab: 'youtubeRobot', label: 'Robô YouTube Turbo' };
   } else if (
-    lower.includes('abrir tráfego') ||
-    lower.includes('abrir trafego') ||
-    lower.includes('abre o tráfego') ||
-    lower.includes('abre o trafego') ||
-    lower.includes('abrir robô de tráfego') ||
-    lower.includes('abrir robo de trafego') ||
-    lower.includes('abrir disparador') ||
-    lower.includes('abrir 10 mil') ||
-    lower.includes('abrir 10k') ||
-    lower.includes('robô 10k') ||
-    lower.includes('robo 10k') ||
-    lower.includes('abrir alcance em massa')
-  ) {
-    detectedCommand = { action: 'navigate', tab: 'trafficRobot', label: 'Robô de Tráfego 10k' };
-  } else if (
     lower.includes('abrir filmes') ||
     lower.includes('abre os filmes') ||
     lower.includes('ver filmes') ||
@@ -4527,8 +4512,6 @@ DIRETRIZ DE VELOCIDADE, CLAREZA E AUTONOMIA:
       reply = `Show de bola! É pra já! Abrindo o Robô Loteria Caixa IA com Fibonacci para você agora! Vamos conferir os últimos 10 concursos e a melhor combinação de dezenas!`;
     } else if (detectedCommand.tab === 'youtubeRobot') {
       reply = `Top demais! Tá na mão! Abrindo o Robô YouTube Turbo de 5.000 inscritos para você agora! Bora acelerar esse canal com força total!`;
-    } else if (detectedCommand.tab === 'trafficRobot') {
-      reply = `Pode crer! Suave na nave! Abrindo o Robô de Tráfego em Massa de 10k agora mesmo para disparar suas campanhas com alcance máximo!`;
     } else if (detectedCommand.tab === 'movies') {
       reply = `Partiu cinema! Abrindo o catálogo de 1.000 filmes completos de longa-metragem no YouTube agora mesmo! Escolhe o título e prepara a pipoca!`;
     } else if (detectedCommand.tab === 'salesPackages') {

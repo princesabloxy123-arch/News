@@ -16,6 +16,8 @@ import {
   Layers,
   ArrowRight,
   ShieldCheck,
+  MessageCircle,
+  Phone,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { CaixaLotteryResult } from '../types';
@@ -47,11 +49,12 @@ export const LotteryVisualizerModal: React.FC<LotteryVisualizerModalProps> = ({
   const [passwordInput, setPasswordInput] = useState('');
   const [isUnlocked, setIsUnlocked] = useState(() => {
     try {
-      return localStorage.getItem('pn_lottery_visualizer_unlocked') === 'true';
+      return sessionStorage.getItem('pn_lottery_visualizer_admin_v2') === 'true';
     } catch {
       return false;
     }
   });
+  const [copiedZap, setCopiedZap] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [selectedTab, setSelectedTab] = useState<'lotomania' | 'lotofacil' | 'megasena' | 'quina'>(initialTab);
   const [isSyncing, setIsSyncing] = useState(false);
@@ -97,23 +100,34 @@ export const LotteryVisualizerModal: React.FC<LotteryVisualizerModalProps> = ({
 
   if (!isOpen) return null;
 
+  const ADMIN_WHATSAPP_RAW = '5596981153517';
+  const ADMIN_WHATSAPP_DISPLAY = '(96) 98115-3517';
+  const ADMIN_WHATSAPP_URL = `https://wa.me/${ADMIN_WHATSAPP_RAW}?text=${encodeURIComponent(
+    'Olá Administrador! Quero solicitar a senha gerada para abrir o Visualizador da Lotomania.'
+  )}`;
+
+  const handleCopyAdminZap = () => {
+    navigator.clipboard.writeText('96981153517');
+    setCopiedZap(true);
+    setTimeout(() => setCopiedZap(false), 2500);
+  };
+
   const handleUnlock = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    const clean = passwordInput.trim().toLowerCase();
+    const clean = passwordInput.trim();
 
-    // Standard requested passwords: hismiler, hismilerb, hismiler0228
-    const isMaster = clean === 'hismiler' || clean === 'hismilerb' || clean === 'hismiler0228';
-    let passed = isMaster;
-
-    if (!passed && onUnlockWithPassword) {
-      passed = onUnlockWithPassword(clean);
+    if (!clean) {
+      setErrorMsg('Digite a senha gerada pelo administrador para continuar.');
+      return;
     }
+
+    const passed = onUnlockWithPassword ? onUnlockWithPassword(clean) : false;
 
     if (passed) {
       setIsUnlocked(true);
       setErrorMsg('');
       try {
-        localStorage.setItem('pn_lottery_visualizer_unlocked', 'true');
+        sessionStorage.setItem('pn_lottery_visualizer_admin_v2', 'true');
       } catch {}
 
       try {
@@ -125,8 +139,19 @@ export const LotteryVisualizerModal: React.FC<LotteryVisualizerModalProps> = ({
         });
       } catch {}
     } else {
-      setErrorMsg('Senha incorreta! Digite sua senha pessoal de acesso para liberar o visualizador.');
+      setErrorMsg(
+        'Senha inválida! Somente senhas geradas pelo administrador liberam o Visualizador da Lotomania. Mande mensagem no WhatsApp (96) 98115-3517.'
+      );
     }
+  };
+
+  const handleLockAgain = () => {
+    setIsUnlocked(false);
+    setPasswordInput('');
+    try {
+      sessionStorage.removeItem('pn_lottery_visualizer_admin_v2');
+      localStorage.removeItem('pn_lottery_visualizer_unlocked');
+    } catch {}
   };
 
   const handleManualSync = async () => {
@@ -195,17 +220,66 @@ export const LotteryVisualizerModal: React.FC<LotteryVisualizerModalProps> = ({
         {/* Modal Body */}
         <div className="p-4 sm:p-6 flex-1 overflow-y-auto space-y-6">
           {!isUnlocked ? (
-            /* PASSWORD LOCK SCREEN */
-            <div className="py-10 max-w-md mx-auto text-center space-y-5">
+            /* PASSWORD LOCK SCREEN (SOMENTE SENHA GERADA PELO ADMINISTRADOR) */
+            <div className="py-8 max-w-lg mx-auto text-center space-y-5">
               <div className="w-16 h-16 mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/40 flex items-center justify-center text-amber-400 shadow-inner">
                 <Lock className="w-8 h-8" />
               </div>
 
               <div className="space-y-2">
-                <h4 className="text-xl font-black text-white">Autenticação do Painel Visualizador</h4>
-                <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-                  Este visualizador é exclusivo do proprietário. Digite sua senha pessoal de acesso para liberar a visualização completa de todas as loterias.
+                <span className="inline-block px-3 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-mono font-bold uppercase tracking-wider">
+                  Somente Senha Gerada pelo Administrador
+                </span>
+                <h4 className="text-xl font-black text-white">
+                  Visualizador da Lotomania Protegido
+                </h4>
+                <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                  Para abrir o Visualizador da Lotomania, é obrigatório usar uma{' '}
+                  <strong className="text-white">senha gerada pelo administrador</strong>. Fale com
+                  ele e mande mensagem no WhatsApp{' '}
+                  <strong className="text-emerald-400 font-mono">{ADMIN_WHATSAPP_DISPLAY}</strong>{' '}
+                  para receber sua senha de liberação.
                 </p>
+              </div>
+
+              {/* Cartão de Contato Direto WhatsApp do Administrador */}
+              <div className="p-4 rounded-2xl bg-emerald-950/35 border border-emerald-500/40 space-y-3">
+                <div className="flex items-center justify-center gap-2 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+                  <MessageCircle className="w-4 h-4 text-emerald-400" />
+                  <span>Solicitar Senha com o Administrador</span>
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-center gap-2">
+                  <a
+                    href={ADMIN_WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-neutral-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Mandar Mensagem no Zap {ADMIN_WHATSAPP_DISPLAY}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyAdminZap}
+                    className="w-full sm:w-auto py-3 px-3.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-200 text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-colors"
+                    title="Copiar número do WhatsApp do Administrador"
+                  >
+                    {copiedZap ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <span className="text-emerald-400">Copiado!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Phone className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>96981153517</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
 
               <form onSubmit={handleUnlock} className="space-y-3">
@@ -216,13 +290,13 @@ export const LotteryVisualizerModal: React.FC<LotteryVisualizerModalProps> = ({
                     setPasswordInput(e.target.value);
                     setErrorMsg('');
                   }}
-                  placeholder="Digite sua senha de acesso..."
+                  placeholder="Digite a senha gerada pelo administrador..."
                   className="w-full px-4 py-3.5 bg-neutral-950 border border-neutral-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 rounded-xl text-white text-center text-sm font-semibold tracking-wider placeholder:text-neutral-500 transition-all"
                   autoComplete="off"
                 />
 
                 {errorMsg && (
-                  <div className="flex items-center justify-center gap-1.5 text-xs text-red-400 bg-red-950/40 py-2 px-3 rounded-lg border border-red-800/50">
+                  <div className="flex items-center justify-center gap-1.5 text-xs text-red-400 bg-red-950/40 py-2.5 px-3 rounded-lg border border-red-800/50 text-left">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{errorMsg}</span>
                   </div>
@@ -233,13 +307,13 @@ export const LotteryVisualizerModal: React.FC<LotteryVisualizerModalProps> = ({
                   className="w-full py-3.5 bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-black font-black text-sm rounded-xl shadow-lg transition-all flex items-center justify-center gap-2"
                 >
                   <Unlock className="w-4 h-4" />
-                  <span>Acessar Painel Visualizador da Loteria</span>
+                  <span>Liberar Visualizador da Lotomania</span>
                 </button>
               </form>
 
-              <div className="pt-3 border-t border-neutral-800 text-xs text-neutral-500 flex items-center justify-center gap-2">
+              <div className="pt-3 border-t border-neutral-800 text-xs text-neutral-400 flex items-center justify-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>Proteção Criptografada • Acesso do Proprietário</span>
+                <span>Acesso Exclusivo • Senha Liberada pelo Administrador (96) 98115-3517</span>
               </div>
             </div>
           ) : (
@@ -481,6 +555,17 @@ export const LotteryVisualizerModal: React.FC<LotteryVisualizerModalProps> = ({
           </span>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
+            {isUnlocked && (
+              <button
+                type="button"
+                onClick={handleLockAgain}
+                className="px-3.5 py-2.5 bg-red-950/50 hover:bg-red-900/60 text-red-300 border border-red-800/60 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-all"
+              >
+                <Lock className="w-3.5 h-3.5" />
+                <span>Bloquear</span>
+              </button>
+            )}
+
             {onNavigateToFullRobot && isUnlocked && (
               <button
                 onClick={() => {

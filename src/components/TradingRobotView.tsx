@@ -110,34 +110,32 @@ export const TradingRobotView: React.FC<TradingRobotViewProps> = ({
   const [vipPasswordError, setVipPasswordError] = useState('');
   const [vipPasswordSuccess, setVipPasswordSuccess] = useState(false);
   const [copiedPix, setCopiedPix] = useState(false);
+  const [copiedZap, setCopiedZap] = useState(false);
+
+  const ADMIN_TRADER_WHATSAPP_RAW = '5596981153517';
+  const ADMIN_TRADER_WHATSAPP_DISPLAY = '(96) 98115-3517';
+  const ADMIN_TRADER_WHATSAPP_URL = `https://wa.me/${ADMIN_TRADER_WHATSAPP_RAW}?text=${encodeURIComponent(
+    'Olá Administrador! Realizei o pagamento do pacote do Robô Completo de Trade e quero receber minha senha gerada para liberação.'
+  )}`;
 
   const [localUnlocked, setLocalUnlocked] = useState<boolean>(() => {
     try {
-      if (localStorage.getItem('pn_main_screen_unlocked') === 'true') return true;
-      if (localStorage.getItem('pn_trader_unlocked_hismiler') === 'true') return true;
-      const stored = localStorage.getItem('pn_trader_3dias_license');
-      if (stored && Number(stored) > Date.now()) return true;
-    } catch {}
-    return true;
+      return sessionStorage.getItem('pn_trading_robot_admin_v2') === 'true';
+    } catch {
+      return false;
+    }
   });
 
   useEffect(() => {
     const handleSync = () => {
       try {
-        const isMain = localStorage.getItem('pn_main_screen_unlocked') === 'true';
-        const isHis = localStorage.getItem('pn_trader_unlocked_hismiler') === 'true';
-        const stored = localStorage.getItem('pn_trader_3dias_license');
-        if (isMain || isHis || (stored && Number(stored) > Date.now())) {
-          setLocalUnlocked(true);
-        }
+        setLocalUnlocked(sessionStorage.getItem('pn_trading_robot_admin_v2') === 'true');
       } catch {}
     };
-    window.addEventListener('pn_main_screen_unlocked_changed', handleSync);
-    window.addEventListener('pn_trader_unlocked_changed', handleSync);
+    window.addEventListener('pn_trader_admin_v2_changed', handleSync);
     window.addEventListener('storage', handleSync);
     return () => {
-      window.removeEventListener('pn_main_screen_unlocked_changed', handleSync);
-      window.removeEventListener('pn_trader_unlocked_changed', handleSync);
+      window.removeEventListener('pn_trader_admin_v2_changed', handleSync);
       window.removeEventListener('storage', handleSync);
     };
   }, []);
@@ -146,11 +144,20 @@ export const TradingRobotView: React.FC<TradingRobotViewProps> = ({
 
   const handleLockAgain = () => {
     try {
+      sessionStorage.removeItem('pn_trading_robot_admin_v2');
       localStorage.removeItem('pn_trader_unlocked_hismiler');
       localStorage.removeItem('pn_trader_3dias_license');
+      window.dispatchEvent(new Event('pn_trader_admin_v2_changed'));
       window.dispatchEvent(new Event('pn_trader_unlocked_changed'));
     } catch {}
     setLocalUnlocked(false);
+    setVipPasswordInput('');
+  };
+
+  const handleCopyAdminZap = () => {
+    navigator.clipboard.writeText('96981153517');
+    setCopiedZap(true);
+    setTimeout(() => setCopiedZap(false), 2500);
   };
 
   const [analysis, setAnalysis] = useState<TradingAnalysisResult>(() =>
@@ -239,30 +246,17 @@ export const TradingRobotView: React.FC<TradingRobotViewProps> = ({
     setVipPasswordError('');
     const clean = vipPasswordInput.trim().toUpperCase();
     if (!clean) {
-      setVipPasswordError('Digite a sua senha de acesso.');
+      setVipPasswordError('Digite a senha do pacote gerada pelo administrador após o pagamento.');
       return;
     }
 
-    let success = false;
-    if (onUnlockWithPassword) {
-      success = onUnlockWithPassword(clean);
-    }
+    const success = onUnlockWithPassword ? onUnlockWithPassword(clean) : false;
 
-    if (
-      success ||
-      clean === 'PRICIANE242' ||
-      clean === 'HISMILER0228' ||
-      clean === 'TRADER200' ||
-      clean === 'VIP-TRADER200' ||
-      clean === 'OPERACAO200' ||
-      clean === '3DIAS200' ||
-      clean === 'ROBO200'
-    ) {
+    if (success) {
       setLocalUnlocked(true);
       try {
-        localStorage.setItem('pn_trader_unlocked_hismiler', 'true');
-        localStorage.setItem('pn_trader_3dias_license', String(Date.now() + 3 * 24 * 60 * 60 * 1000));
-        window.dispatchEvent(new Event('pn_trader_unlocked_changed'));
+        sessionStorage.setItem('pn_trading_robot_admin_v2', 'true');
+        window.dispatchEvent(new Event('pn_trader_admin_v2_changed'));
       } catch {}
       setVipPasswordSuccess(true);
       confetti({ particleCount: 70, spread: 80, origin: { y: 0.6 } });
@@ -271,7 +265,9 @@ export const TradingRobotView: React.FC<TradingRobotViewProps> = ({
         setVipPasswordInput('');
       }, 1500);
     } else {
-      setVipPasswordError('Senha incorreta! Digite sua senha oficial de liberação ou compre seu acesso no Zap (96) 98115-3884.');
+      setVipPasswordError(
+        'Senha inválida! Para abrir o Robô Completo de Trade, utilize somente a senha do pacote gerada pelo administrador após o pagamento. Fale no Zap (96) 98115-3517.'
+      );
     }
   };
 
@@ -310,13 +306,15 @@ export const TradingRobotView: React.FC<TradingRobotViewProps> = ({
 
           {/* Quick CTA Actions: Video Demo, Mini Chart Toggle & Packages */}
           <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 w-full sm:w-auto">
-            <button
-              onClick={() => setShowBrokerTerminal(!showBrokerTerminal)}
-              className="px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-600 via-teal-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 text-white font-black text-xs flex items-center justify-center gap-2 shadow-xl shadow-cyan-950/40 transition-transform hover:scale-102"
-            >
-              <Activity className="w-4 h-4 text-cyan-200 animate-pulse" />
-              <span>{showBrokerTerminal ? 'Ocultar Tela M1 das Corretoras' : 'Abrir Tela M1 das Corretoras Ao Vivo'}</span>
-            </button>
+            {isActuallyUnlocked && (
+              <button
+                onClick={() => setShowBrokerTerminal(!showBrokerTerminal)}
+                className="px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-600 via-teal-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 text-white font-black text-xs flex items-center justify-center gap-2 shadow-xl shadow-cyan-950/40 transition-transform hover:scale-102"
+              >
+                <Activity className="w-4 h-4 text-cyan-200 animate-pulse" />
+                <span>{showBrokerTerminal ? 'Ocultar Tela M1 das Corretoras' : 'Abrir Tela M1 das Corretoras Ao Vivo'}</span>
+              </button>
+            )}
 
             <button
               onClick={onOpenVideoDemo}
@@ -336,20 +334,22 @@ export const TradingRobotView: React.FC<TradingRobotViewProps> = ({
               </button>
             )}
 
-            {!hasAccess && (
-              <button
-                onClick={onOpenPackagesModal}
-                className="px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-black font-black text-xs flex items-center justify-center gap-2 shadow-xl shadow-amber-950/40 transition-transform hover:scale-102"
+            {!isActuallyUnlocked && (
+              <a
+                href={ADMIN_TRADER_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-black font-black text-xs flex items-center justify-center gap-2 shadow-xl shadow-emerald-950/40 transition-transform hover:scale-102"
               >
-                <Crown className="w-4 h-4" />
-                <span>Comprar Licença 3 Dias (R$ 200,00)</span>
-              </button>
+                <MessageCircle className="w-4 h-4" />
+                <span>Zap Administrador: {ADMIN_TRADER_WHATSAPP_DISPLAY}</span>
+              </a>
             )}
           </div>
         </div>
       </div>
 
-      {/* 1. TELA DE BLOQUEIO POR SENHA (SE NÃO ESTIVER DESBLOQUEADO) */}
+      {/* 1. TELA DE BLOQUEIO POR SENHA DO PACOTE GERADA PELO ADMINISTRADOR APÓS O PAGAMENTO */}
       {!isActuallyUnlocked ? (
         <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-neutral-900 via-neutral-950 to-amber-950/40 border-2 border-amber-500 shadow-2xl space-y-6">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -357,38 +357,51 @@ export const TradingRobotView: React.FC<TradingRobotViewProps> = ({
               <div className="w-16 h-16 rounded-2xl bg-amber-500 text-black flex items-center justify-center font-black shadow-xl shadow-amber-500/40 shrink-0">
                 <Lock className="w-8 h-8" />
               </div>
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-mono font-bold uppercase tracking-wider border border-amber-500/40">
-                    ACESSO RESTRITO • SENHA OBRIGATÓRIA
+                  <span className="px-3 py-1 rounded-md bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold uppercase tracking-wider border border-emerald-500/40">
+                    SOMENTE SENHA GERADA PELO ADMINISTRADOR APÓS O PAGAMENTO
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-300 text-xs font-bold border border-red-500/30">
-                    SINAIS DE SUBIR / DESCER BLOQUEADOS
+                  <span className="px-2.5 py-0.5 rounded-md bg-red-500/20 text-red-300 text-xs font-bold border border-red-500/30">
+                    ROBÔ COMPLETO DE TRADE BLOQUEADO
                   </span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-black text-white">
-                  Robô de Operação Trader IA • Bloqueado com Senha
+                  Robô Completo de Trade • Pacote com Senha do Administrador
                 </h3>
                 <p className="text-xs sm:text-sm text-neutral-300 max-w-2xl leading-relaxed">
-                  Para abrir o robô completo e ver se a vela vai <strong>SUBIR</strong> ou <strong>DESCER</strong> com 100% de probabilidade, é necessário digitar a sua senha oficial gerada pelo dono no painel.
+                  Para abrir o <strong>Robô Completo de Trade</strong> e acessar todos os sinais de{' '}
+                  <strong>SUBIR</strong> ou <strong>DESCER</strong>, tela M1 ao vivo e análise das corretoras, é obrigatório digitar a{' '}
+                  <strong className="text-white">senha do pacote gerada pelo administrador após o pagamento</strong>. Fale no WhatsApp{' '}
+                  <strong className="text-emerald-400 font-mono">{ADMIN_TRADER_WHATSAPP_DISPLAY}</strong> para pagar e receber sua senha.
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0 w-full md:w-auto">
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0 w-full md:w-auto">
               <a
-                href="https://wa.me/5596981153884?text=Ol%C3%A1!%20Quero%20comprar%20o%20acesso%20ao%20Rob%C3%B4%20Trader%20por%20R$%20200%20(3%20Dias)%20para%20receber%20a%20senha."
+                href={ADMIN_TRADER_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full md:w-auto px-5 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs rounded-xl shadow-lg flex items-center justify-center gap-2 transition-all hover:scale-105"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>Zap Oficial: (96) 98115-3884</span>
+                <span>Chamar no Zap: {ADMIN_TRADER_WHATSAPP_DISPLAY}</span>
               </a>
 
               <button
+                type="button"
+                onClick={handleCopyAdminZap}
+                className="w-full md:w-auto px-4 py-3.5 bg-neutral-900 hover:bg-neutral-800 text-emerald-300 font-black text-xs rounded-xl border border-emerald-500/40 shadow-lg flex items-center justify-center gap-2"
+              >
+                {copiedZap ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                <span>{copiedZap ? 'Zap Copiado!' : 'Copiar Zap: 96 98115-3517'}</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={handleCopyPix}
-                className="w-full md:w-auto px-5 py-3.5 bg-neutral-900 hover:bg-neutral-800 text-amber-400 font-black text-xs rounded-xl border border-amber-500/40 shadow-lg flex items-center justify-center gap-2"
+                className="w-full md:w-auto px-4 py-3.5 bg-neutral-900 hover:bg-neutral-800 text-amber-400 font-black text-xs rounded-xl border border-amber-500/40 shadow-lg flex items-center justify-center gap-2"
               >
                 {copiedPix ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                 <span>{copiedPix ? 'PIX Copiado!' : `Copiar PIX: ${pixKey}`}</span>
@@ -396,15 +409,16 @@ export const TradingRobotView: React.FC<TradingRobotViewProps> = ({
             </div>
           </div>
 
-          {/* FORMULÁRIO DE DIGITAÇÃO DA SENHA */}
+          {/* FORMULÁRIO DE DIGITAÇÃO DA SENHA GERADA PELO ADMINISTRADOR */}
           <div className="p-5 rounded-2xl bg-black/90 border border-amber-500/50 flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="space-y-1 w-full md:w-auto">
               <span className="text-sm font-black text-white flex items-center gap-2">
                 <Lock className="w-4 h-4 text-amber-400" />
-                Digite a senha de liberação para abrir o robô completo:
+                Digite a senha do pacote gerada pelo administrador:
               </span>
               <span className="text-xs text-neutral-400 block">
-                Pacote de 3 Dias: <strong className="text-yellow-400">R$ 200,00</strong> • Entre em contato no WhatsApp <strong className="text-emerald-400">(96) 98115-3884</strong> para gerar sua senha.
+                Efetue o pagamento do pacote e envie o comprovante no WhatsApp{' '}
+                <strong className="text-emerald-400 font-mono">{ADMIN_TRADER_WHATSAPP_DISPLAY}</strong> para o administrador gerar e liberar sua senha.
               </span>
             </div>
 
@@ -413,7 +427,7 @@ export const TradingRobotView: React.FC<TradingRobotViewProps> = ({
                 type="text"
                 value={vipPasswordInput}
                 onChange={(e) => setVipPasswordInput(e.target.value)}
-                placeholder="Digite a senha aqui..."
+                placeholder="Senha gerada pelo adm..."
                 className="w-full sm:w-64 px-4 py-3 bg-neutral-900 border border-neutral-700 focus:border-amber-400 rounded-xl text-xs sm:text-sm text-white placeholder-neutral-500 font-mono uppercase tracking-wider outline-none"
               />
               <button
@@ -435,7 +449,7 @@ export const TradingRobotView: React.FC<TradingRobotViewProps> = ({
           {vipPasswordSuccess && (
             <div className="p-3.5 rounded-xl bg-emerald-950/80 border border-emerald-500/80 text-emerald-300 text-xs sm:text-sm font-bold flex items-center gap-2 animate-in fade-in">
               <Check className="w-5 h-5 text-emerald-400 shrink-0" />
-              <span>Sucesso! Robô Trader Completo liberado para operar!</span>
+              <span>Sucesso! Senha confirmada — Robô Completo de Trade liberado!</span>
             </div>
           )}
 
@@ -443,10 +457,10 @@ export const TradingRobotView: React.FC<TradingRobotViewProps> = ({
             <div className="flex items-center gap-2 text-neutral-300">
               <span className="text-neutral-400">Chave PIX Oficial:</span>
               <span className="font-mono font-bold text-amber-400">{pixKey}</span>
-              <span className="text-neutral-500">(Adelson Ferreira • Portal News)</span>
             </div>
-            <div className="text-neutral-400 text-[11px]">
-              Após o PIX de R$ 200, envie o comprovante no WhatsApp <strong>(96) 98115-3884</strong> para liberação imediata.
+            <div className="text-neutral-300 text-[11px]">
+              Após o pagamento, envie o comprovante no WhatsApp{' '}
+              <strong className="text-emerald-400 font-mono">{ADMIN_TRADER_WHATSAPP_DISPLAY}</strong> para receber a senha gerada pelo administrador.
             </div>
           </div>
         </div>

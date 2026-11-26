@@ -20,6 +20,9 @@ import {
   ShieldCheck,
   Calendar,
   DollarSign,
+  MessageCircle,
+  ExternalLink,
+  Phone,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { CaixaLotteryResult } from '../types';
@@ -39,11 +42,12 @@ export const Lotomania50SecretPanel: React.FC<Lotomania50SecretPanelProps> = ({
   const [passwordInput, setPasswordInput] = useState('');
   const [isUnlocked, setIsUnlocked] = useState(() => {
     try {
-      return localStorage.getItem('pn_lotomania_unlocked') === 'true';
+      return sessionStorage.getItem('pn_lotomania50_admin_v2') === 'true';
     } catch {
       return false;
     }
   });
+  const [copiedZap, setCopiedZap] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -94,23 +98,33 @@ export const Lotomania50SecretPanel: React.FC<Lotomania50SecretPanelProps> = ({
     fetchTop50Data();
   }, []);
 
+  const ADMIN_WHATSAPP_DISPLAY = '(96) 98115-3517';
+  const ADMIN_WHATSAPP_URL = `https://wa.me/5596981153517?text=${encodeURIComponent(
+    'Olá Administrador! Quero solicitar a senha gerada para abrir o Visualizador da Lotomania (50 Dezenas).'
+  )}`;
+
+  const handleCopyZap = () => {
+    navigator.clipboard.writeText('96981153517');
+    setCopiedZap(true);
+    setTimeout(() => setCopiedZap(false), 2500);
+  };
+
   const handleUnlock = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    const clean = passwordInput.trim().toLowerCase();
+    const clean = passwordInput.trim();
 
-    // Standard requested passwords: hismiler, hismilerb, hismiler0228
-    const isMaster = clean === 'hismiler' || clean === 'hismilerb' || clean === 'hismiler0228';
-    let passed = isMaster;
-
-    if (!passed && onUnlockWithPassword) {
-      passed = onUnlockWithPassword(clean);
+    if (!clean) {
+      setErrorMsg('Digite a senha gerada pelo administrador para liberar os 50 números.');
+      return;
     }
+
+    const passed = onUnlockWithPassword ? onUnlockWithPassword(clean) : false;
 
     if (passed) {
       setIsUnlocked(true);
       setErrorMsg('');
       try {
-        localStorage.setItem('pn_lotomania_unlocked', 'true');
+        sessionStorage.setItem('pn_lotomania50_admin_v2', 'true');
       } catch {}
 
       try {
@@ -122,7 +136,9 @@ export const Lotomania50SecretPanel: React.FC<Lotomania50SecretPanelProps> = ({
         });
       } catch {}
     } else {
-      setErrorMsg('Senha incorreta! Digite sua senha pessoal de acesso para liberar os 50 números.');
+      setErrorMsg(
+        'Senha inválida! Somente senhas geradas pelo administrador liberam a Lotomania. Fale com ele no WhatsApp (96) 98115-3517.'
+      );
     }
   };
 
@@ -130,6 +146,7 @@ export const Lotomania50SecretPanel: React.FC<Lotomania50SecretPanelProps> = ({
     setIsUnlocked(false);
     setPasswordInput('');
     try {
+      sessionStorage.removeItem('pn_lotomania50_admin_v2');
       localStorage.removeItem('pn_lotomania_unlocked');
     } catch {}
   };
@@ -216,12 +233,49 @@ export const Lotomania50SecretPanel: React.FC<Lotomania50SecretPanelProps> = ({
           </div>
 
           <div className="space-y-2 max-w-lg mx-auto">
+            <span className="inline-block px-3 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-mono font-bold uppercase tracking-wider">
+              Somente Senha Gerada pelo Administrador
+            </span>
             <h3 className="text-lg sm:text-xl font-black text-white">
-              Painel de 50 Números Protegido por Senha
+              Visualizador da Lotomania Protegido por Senha
             </h3>
-            <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-              Digite sua senha pessoal de acesso para que o robô faça a análise das 10 lotomanias anteriores, selecione as 50 dezenas com maior taxa de repetição e libere o resultado oficial para você jogar pelo valor de <strong className="text-emerald-400">R$ 70,00</strong>.
+            <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+              Para abrir os 50 números da Lotomania, é obrigatório digitar uma{' '}
+              <strong className="text-white">senha gerada pelo administrador</strong>. Fale com ele
+              e mande mensagem no WhatsApp{' '}
+              <strong className="text-emerald-400 font-mono">{ADMIN_WHATSAPP_DISPLAY}</strong> para
+              solicitar sua senha.
             </p>
+          </div>
+
+          <div className="max-w-md mx-auto p-3.5 rounded-2xl bg-emerald-950/35 border border-emerald-500/40 flex flex-col sm:flex-row items-center gap-2">
+            <a
+              href={ADMIN_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:flex-1 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-neutral-950 font-black text-xs flex items-center justify-center gap-2 shadow transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Falar no Zap {ADMIN_WHATSAPP_DISPLAY}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyZap}
+              className="w-full sm:w-auto py-2.5 px-3 rounded-xl bg-neutral-950 hover:bg-neutral-800 border border-neutral-700 text-neutral-200 text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-colors"
+            >
+              {copiedZap ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="text-emerald-400">Copiado!</span>
+                </>
+              ) : (
+                <>
+                  <Phone className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>96981153517</span>
+                </>
+              )}
+            </button>
           </div>
 
           <form onSubmit={handleUnlock} className="max-w-md mx-auto space-y-3">
@@ -233,14 +287,14 @@ export const Lotomania50SecretPanel: React.FC<Lotomania50SecretPanelProps> = ({
                   setPasswordInput(e.target.value);
                   setErrorMsg('');
                 }}
-                placeholder="Digite sua senha de acesso..."
+                placeholder="Digite a senha gerada pelo administrador..."
                 className="w-full px-4 py-3.5 bg-neutral-950 border border-neutral-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 rounded-xl text-white text-center text-sm font-semibold tracking-wider placeholder:text-neutral-500 transition-all"
                 autoComplete="off"
               />
             </div>
 
             {errorMsg && (
-              <div className="flex items-center justify-center gap-1.5 text-xs text-red-400 bg-red-950/40 py-2 px-3 rounded-lg border border-red-800/50">
+              <div className="flex items-center justify-center gap-1.5 text-xs text-red-400 bg-red-950/40 py-2.5 px-3 rounded-lg border border-red-800/50 text-left">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{errorMsg}</span>
               </div>
@@ -251,24 +305,19 @@ export const Lotomania50SecretPanel: React.FC<Lotomania50SecretPanelProps> = ({
               className="w-full py-3.5 bg-gradient-to-r from-emerald-500 via-amber-500 to-yellow-400 hover:from-emerald-400 hover:to-yellow-300 text-black font-black text-sm rounded-xl shadow-lg transition-all flex items-center justify-center gap-2"
             >
               <Unlock className="w-4 h-4" />
-              <span>Liberar 50 Números da Lotomania (R$ 70,00)</span>
+              <span>Liberar 50 Números da Lotomania</span>
             </button>
           </form>
 
           <div className="pt-3 border-t border-neutral-800/60 flex items-center justify-center gap-4 text-xs text-neutral-400">
             <span className="flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              Criptografia Segura
+              Somente Senha do Administrador
             </span>
             <span>•</span>
             <span className="flex items-center gap-1">
-              <TrendingUp className="w-3.5 h-3.5 text-amber-400" />
-              Probabilidade de 99.4%
-            </span>
-            <span>•</span>
-            <span className="flex items-center gap-1">
-              <Calendar className="w-3.5 h-3.5 text-blue-400" />
-              10 Concursos 2026
+              <Phone className="w-3.5 h-3.5 text-emerald-400" />
+              Zap (96) 98115-3517
             </span>
           </div>
         </div>

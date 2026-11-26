@@ -16,7 +16,8 @@ import {
   KeyRound,
   Check,
   X,
-  CheckCircle2
+  CheckCircle2,
+  Copy
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -51,6 +52,7 @@ interface HomeLiveCandleGraphShowcaseProps {
   onOpenBuyModal?: () => void;
   isTraderUnlocked?: boolean;
   onUnlockWithPassword?: (password: string) => boolean;
+  pixKey?: string;
 }
 
 export const HomeLiveCandleGraphShowcase: React.FC<HomeLiveCandleGraphShowcaseProps> = ({
@@ -58,11 +60,20 @@ export const HomeLiveCandleGraphShowcase: React.FC<HomeLiveCandleGraphShowcasePr
   onOpenBuyModal,
   isTraderUnlocked = false,
   onUnlockWithPassword,
+  pixKey,
 }) => {
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
   const [modalPasswordInput, setModalPasswordInput] = useState('');
   const [modalPasswordError, setModalPasswordError] = useState('');
   const [modalPasswordSuccess, setModalPasswordSuccess] = useState(false);
+  const [copiedZap, setCopiedZap] = useState(false);
+  const [copiedPix, setCopiedPix] = useState(false);
+
+  const ADMIN_TRADER_WHATSAPP_RAW = '5596981153517';
+  const ADMIN_TRADER_WHATSAPP_DISPLAY = '(96) 98115-3517';
+  const ADMIN_TRADER_WHATSAPP_URL = `https://wa.me/${ADMIN_TRADER_WHATSAPP_RAW}?text=${encodeURIComponent(
+    'Olá Administrador! Quero adquirir o pacote do Robô Completo de Trade e receber minha senha gerada após o pagamento.'
+  )}`;
 
   const [selectedAsset, setSelectedAsset] = useState<AssetOption>(PREVIEW_ASSETS[0]);
   const [timeframeMode, setTimeframeMode] = useState<'5s' | '30s' | '40s' | '60s' | '15m'>('15m');
@@ -389,29 +400,16 @@ export const HomeLiveCandleGraphShowcase: React.FC<HomeLiveCandleGraphShowcasePr
     setModalPasswordError('');
     const clean = modalPasswordInput.trim().toUpperCase();
     if (!clean) {
-      setModalPasswordError('Digite a senha para desbloquear.');
+      setModalPasswordError('Digite a senha do pacote gerada pelo administrador após o pagamento.');
       return;
     }
 
-    let success = false;
-    if (onUnlockWithPassword) {
-      success = onUnlockWithPassword(clean);
-    }
+    const success = onUnlockWithPassword ? onUnlockWithPassword(clean) : false;
 
-    if (
-      success ||
-      clean === 'PRICIANE242' ||
-      clean === 'HISMILER0228' ||
-      clean === 'TRADER200' ||
-      clean === 'VIP-TRADER200' ||
-      clean === 'OPERACAO200' ||
-      clean === '3DIAS200' ||
-      clean === 'ROBO200'
-    ) {
+    if (success) {
       try {
-        localStorage.setItem('pn_trader_unlocked_hismiler', 'true');
-        localStorage.setItem('pn_trader_3dias_license', String(Date.now() + 3 * 24 * 60 * 60 * 1000));
-        window.dispatchEvent(new Event('pn_trader_unlocked_changed'));
+        sessionStorage.setItem('pn_trading_robot_admin_v2', 'true');
+        window.dispatchEvent(new Event('pn_trader_admin_v2_changed'));
       } catch {}
       setModalPasswordSuccess(true);
       confetti({ particleCount: 70, spread: 80, origin: { y: 0.6 } });
@@ -422,7 +420,9 @@ export const HomeLiveCandleGraphShowcase: React.FC<HomeLiveCandleGraphShowcasePr
         onNavigateToTrader();
       }, 1200);
     } else {
-      setModalPasswordError('Senha incorreta! Digite sua senha de acesso ou compre o pacote de R$ 200 no Zap (96) 98115-3884.');
+      setModalPasswordError(
+        'Senha inválida! Somente a senha do pacote gerada pelo administrador após o pagamento libera o Robô Completo de Trade. Fale no Zap (96) 98115-3517.'
+      );
     }
   };
 
@@ -573,10 +573,11 @@ export const HomeLiveCandleGraphShowcase: React.FC<HomeLiveCandleGraphShowcasePr
         <div className="flex items-center gap-2 w-full sm:w-auto">
           <button
             type="button"
-            onClick={onNavigateToTrader}
+            onClick={handleAttemptOpenTrader}
             className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 hover:from-emerald-400 hover:to-teal-300 text-black font-black text-xs shadow-lg flex items-center justify-center gap-1.5 transition-all hover:scale-105"
           >
-            <span>Abrir Robô Completo de Operação</span>
+            {!isTraderUnlocked && <Lock className="w-3.5 h-3.5" />}
+            <span>Abrir Robô Completo de Trade</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -622,13 +623,13 @@ export const HomeLiveCandleGraphShowcase: React.FC<HomeLiveCandleGraphShowcasePr
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
           <a
-            href="https://wa.me/5596981153884?text=Ol%C3%A1!%20Quero%20comprar%20o%20acesso%20ao%20Rob%C3%B4%20Trader%20por%20R$%20200%20para%20ter%20minha%20senha."
+            href={ADMIN_TRADER_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="flex-1 sm:flex-none px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5 transition-all hover:scale-105 shrink-0"
           >
             <MessageCircle className="w-3.5 h-3.5" />
-            <span>Zap (96) 98115-3884</span>
+            <span>Zap {ADMIN_TRADER_WHATSAPP_DISPLAY}</span>
           </a>
 
           <button
@@ -637,13 +638,13 @@ export const HomeLiveCandleGraphShowcase: React.FC<HomeLiveCandleGraphShowcasePr
             className="flex-1 sm:flex-none px-4 py-2 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-400 hover:to-yellow-300 text-black font-black text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5 transition-all hover:scale-105 shrink-0"
           >
             <KeyRound className="w-3.5 h-3.5" />
-            <span>{isTraderUnlocked ? 'Abrir Robô Completo' : 'Digitar Senha / Abrir'}</span>
+            <span>{isTraderUnlocked ? 'Abrir Robô Completo' : 'Digitar Senha do Pacote'}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
 
-      {/* MODAL DE DESBLOQUEIO COM SENHA PARA VISITANTES */}
+      {/* MODAL DE DESBLOQUEIO COM SENHA GERADA PELO ADMINISTRADOR APÓS O PAGAMENTO */}
       {isPasswordModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
           <div className="relative w-full max-w-md rounded-3xl bg-neutral-950 border-2 border-amber-500 shadow-2xl p-6 sm:p-7 space-y-5">
@@ -660,29 +661,31 @@ export const HomeLiveCandleGraphShowcase: React.FC<HomeLiveCandleGraphShowcasePr
                 <Lock className="w-6 h-6" />
               </div>
               <div>
-                <span className="text-[10px] font-mono font-bold text-amber-400 uppercase tracking-wider block">
-                  ROBÔ TRADER IA • R$ 200 (3 DIAS)
+                <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-wider block">
+                  SENHA DO PACOTE GERADA PELO ADMINISTRADOR
                 </span>
                 <h3 className="text-lg sm:text-xl font-black text-white">
-                  Desbloquear Robô Completo
+                  Abrir Robô Completo de Trade
                 </h3>
               </div>
             </div>
 
             <p className="text-xs text-neutral-300 leading-relaxed">
-              Digite a sua senha oficial gerada pelo dono no painel para abrir o robô completo e ver se a vela vai <strong>SUBIR</strong> ou <strong>DESCER</strong> com 100% de probabilidade.
+              Para abrir o <strong>Robô Completo de Trade</strong>, digite a{' '}
+              <strong className="text-white">senha do pacote gerada pelo administrador após o pagamento</strong>. Caso ainda não tenha sua senha, fale no WhatsApp{' '}
+              <strong className="text-emerald-400 font-mono">{ADMIN_TRADER_WHATSAPP_DISPLAY}</strong>.
             </p>
 
             <form onSubmit={handleValidateModalPassword} className="space-y-3">
               <div>
                 <label className="text-[11px] font-bold text-neutral-300 block mb-1">
-                  Digite sua Senha:
+                  Senha Gerada pelo Administrador:
                 </label>
                 <input
                   type="text"
                   value={modalPasswordInput}
                   onChange={(e) => setModalPasswordInput(e.target.value)}
-                  placeholder="Digite sua senha de liberação..."
+                  placeholder="Digite a senha do pacote..."
                   autoFocus
                   className="w-full px-4 py-3 bg-neutral-900 border border-neutral-700 focus:border-amber-400 rounded-xl text-sm text-white placeholder-neutral-500 font-mono uppercase tracking-wider outline-none"
                 />
@@ -697,7 +700,7 @@ export const HomeLiveCandleGraphShowcase: React.FC<HomeLiveCandleGraphShowcasePr
               {modalPasswordSuccess && (
                 <div className="p-3 rounded-xl bg-emerald-950/80 border border-emerald-500/80 text-emerald-300 text-xs font-bold flex items-center gap-2">
                   <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Senha correta! Abrindo Robô Completo...</span>
+                  <span>Senha confirmada! Abrindo Robô Completo de Trade...</span>
                 </div>
               )}
 
@@ -706,23 +709,54 @@ export const HomeLiveCandleGraphShowcase: React.FC<HomeLiveCandleGraphShowcasePr
                 className="w-full py-3 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-400 hover:to-yellow-300 text-black font-black text-sm rounded-xl shadow-lg transition-transform hover:scale-102 flex items-center justify-center gap-2"
               >
                 <KeyRound className="w-4 h-4" />
-                <span>Desbloquear e Abrir Agora</span>
+                <span>Desbloquear Robô Completo</span>
               </button>
             </form>
 
-            <div className="pt-3 border-t border-neutral-800 text-center space-y-2">
-              <p className="text-[11px] text-neutral-400">
-                Não possui senha? Compre o acesso por <strong>R$ 200,00 (3 Dias)</strong> no WhatsApp:
+            <div className="pt-3 border-t border-neutral-800 text-center space-y-2.5">
+              <p className="text-[11px] text-neutral-300">
+                Pague o pacote e envie o comprovante no WhatsApp{' '}
+                <strong className="text-emerald-400 font-mono">{ADMIN_TRADER_WHATSAPP_DISPLAY}</strong> para o administrador gerar sua senha:
               </p>
-              <a
-                href="https://wa.me/5596981153884?text=Ol%C3%A1!%20Quero%20comprar%20o%20acesso%20ao%20Rob%C3%B4%20Trader%20por%20R$%20200%20(3%20Dias)%20para%20receber%20a%20senha."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>Chamar no Zap (96) 98115-3884</span>
-              </a>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <a
+                  href={ADMIN_TRADER_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Chamar no Zap {ADMIN_TRADER_WHATSAPP_DISPLAY}</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard.writeText('96981153517');
+                    setCopiedZap(true);
+                    setTimeout(() => setCopiedZap(false), 2500);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-emerald-300 border border-emerald-500/40 font-bold text-xs transition-all"
+                >
+                  {copiedZap ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedZap ? 'Copiado!' : 'Copiar Zap'}</span>
+                </button>
+
+                {pixKey && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard.writeText(pixKey);
+                      setCopiedPix(true);
+                      setTimeout(() => setCopiedPix(false), 2500);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-amber-300 border border-amber-500/40 font-bold text-xs transition-all"
+                  >
+                    {copiedPix ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copiedPix ? 'PIX Copiado!' : `PIX: ${pixKey}`}</span>
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>

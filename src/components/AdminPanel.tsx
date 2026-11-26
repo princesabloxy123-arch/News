@@ -1430,14 +1430,6 @@ Qualquer dúvida você pode responder diretamente a esta mensagem no WhatsApp do
                   <Bot className="w-4 h-4 text-amber-400" />
                   Abrir Robô Loteria Caixa IA
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigateToTab('trafficRobot')}
-                  className="px-4 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 text-xs font-black flex items-center justify-center gap-2 transition-all hover:scale-105"
-                >
-                  <Rocket className="w-4 h-4 text-cyan-400" />
-                  Abrir Robô Tráfego em Massa
-                </button>
               </>
             )}
             <button
@@ -3779,55 +3771,6 @@ Qualquer dúvida você pode responder diretamente a esta mensagem no WhatsApp do
                     >
                       <Bot className="w-4 h-4" />
                       Acessar Tela do Robô Loteria
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {/* ROBOT 2: MASS TRAFFIC 10K */}
-              <div className="bg-neutral-950 border-2 border-cyan-500/40 rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-cyan-400 transition-all">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-black uppercase border border-cyan-500/30 flex items-center gap-1.5">
-                      <Rocket className="w-3.5 h-3.5" /> ROBÔ TRÁFEGO EM MASSA
-                    </span>
-                    <span className="text-xs font-bold text-emerald-400 flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" /> Pronto p/ Disparo
-                    </span>
-                  </div>
-
-                  <h4 className="text-lg font-black text-white">
-                    Disparo de Link para 10.000 Pessoas / 30 Min
-                  </h4>
-                  <p className="text-xs text-neutral-400 leading-relaxed">
-                    Divulga links de páginas, produtos ou perfis sociais. Dispara tráfego massivo com temporizador de 30 minutos e integração com 5 canais simultâneos.
-                  </p>
-
-                  <div className="bg-neutral-900/90 rounded-xl p-3 border border-neutral-800 text-xs text-neutral-300 space-y-1.5">
-                    <div className="flex justify-between">
-                      <span className="text-neutral-400">Capacidade de Alcance:</span>
-                      <span className="text-cyan-400 font-bold">10.000 Pessoas Mínimo</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-neutral-400">Janela de Disparo:</span>
-                      <span className="text-white font-bold">30 Minutos c/ Timer</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-neutral-400">Plataformas:</span>
-                      <span className="text-white font-bold">WhatsApp, Insta, Telegram, Face, TikTok</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-2 border-t border-neutral-900">
-                  {onNavigateToTab && (
-                    <button
-                      type="button"
-                      onClick={() => onNavigateToTab('trafficRobot')}
-                      className="w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-xs rounded-xl shadow-lg transition-transform hover:scale-102 flex items-center justify-center gap-2"
-                    >
-                      <Rocket className="w-4 h-4" />
-                      Acessar Tela do Robô de Tráfego
                     </button>
                   )}
                 </div>

@@ -35,15 +35,12 @@ import { PWAInstallButton } from './PWAInstallButton';
 export type AppTabType =
   | 'movies'
   | 'cadastrosDatabase'
-  | 'emailInboxServer'
   | 'walletsAndStocks'
   | 'investmentsWorld'
   | 'salesPackages'
   | 'caixaRobot'
-  | 'trafficRobot'
   | 'tradingRobot'
   | 'cryptoBroker'
-  | 'instagramRobot'
   | 'lotofacil'
   | 'news'
   | 'admin'
@@ -76,14 +73,11 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navItems = [
     { id: 'movies' as const, label: '500+ Filmes', icon: Film },
     { id: 'cadastrosDatabase' as const, label: 'Servidor de Cadastros', icon: Database },
-    { id: 'emailInboxServer' as const, label: 'Inbox E-mail (2M Leads)', icon: Mail },
     { id: 'walletsAndStocks' as const, label: 'Globo 3D & Carteiras', icon: Wallet },
     { id: 'investmentsWorld' as const, label: 'Investimentos, Cripto & Dólar', icon: Coins },
     { id: 'cryptoBroker' as const, label: 'Cripto Alavancada (5L)', icon: TrendingUp },
-    { id: 'instagramRobot' as const, label: 'Robô Instagram IA', icon: Instagram },
     { id: 'tradingRobot' as const, label: 'Robô Trader IA (5 Velas)', icon: TrendingUp },
     { id: 'caixaRobot' as const, label: 'Robô Loteria Caixa IA', icon: Bot },
-    { id: 'trafficRobot' as const, label: 'Robô Tráfego 10k', icon: Rocket },
     { id: 'salesPackages' as const, label: `Pacotes VIP (⚡ ${flashSale.formattedTime})`, icon: Package },
     { id: 'playStoreGuide' as const, label: 'Guia Play Store', icon: Smartphone },
     { id: 'news' as const, label: 'Notícias AP', icon: Newspaper },
@@ -128,14 +122,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             const isActive = currentTab === item.id;
             const isRobotTab =
               item.id === 'cadastrosDatabase' ||
-              item.id === 'emailInboxServer' ||
               item.id === 'walletsAndStocks' ||
               item.id === 'investmentsWorld' ||
               item.id === 'caixaRobot' ||
-              item.id === 'trafficRobot' ||
               item.id === 'tradingRobot' ||
-              item.id === 'cryptoBroker' ||
-              item.id === 'instagramRobot';
+              item.id === 'cryptoBroker';
 
             return (
               <button
@@ -293,14 +284,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             const isActive = currentTab === item.id;
             const isRobotTab =
               item.id === 'cadastrosDatabase' ||
-              item.id === 'emailInboxServer' ||
               item.id === 'walletsAndStocks' ||
               item.id === 'investmentsWorld' ||
               item.id === 'caixaRobot' ||
-              item.id === 'trafficRobot' ||
               item.id === 'tradingRobot' ||
-              item.id === 'cryptoBroker' ||
-              item.id === 'instagramRobot';
+              item.id === 'cryptoBroker';
 
             return (
               <button

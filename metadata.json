@@ -1,0 +1,6 @@
+{
+  "name": "Portal News AP - Cine VIP & Loterias",
+  "description": "Plataforma de entretenimento conectada ao Portal News AP com catálogo de filmes, trailers, Sala VIP exclusiva via PIX, gerador inteligente da Lotofácil com IA e painel de controle do proprietário.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,51 @@
+{
+  "totalProfiles": 2000000,
+  "brazilCount": 1250000,
+  "argentinaCount": 750000,
+  "facebookConnected": true,
+  "facebookAccount": "Portal News AP & Alfa Produtos Oficial",
+  "facebookId": "act_fb_882910481239",
+  "tokenStatus": "VÁLIDO (Graph API v20.0)",
+  "backupId": "FB_BKUP_BR_AR_2M",
+  "lastBackupAt": "2026-10-29T00:13:55.479Z",
+  "productLink": "https://www.instagram.com/httpsalfaprodutosoficial.shop?srtk=MTlyNXp4cHJjbTFpaQ==",
+  "productName": "Alfa Produtos Oficial & Catálogo 1.000 Filmes",
+  "torpedoMessage": "🔥 ATENÇÃO: Novidade exclusiva liberada! Acesse agora o produto e catálogo completo com condições imperdíveis: {link}",
+  "targetCountry": "all",
+  "isRunning": true,
+  "dispatchedTotal": 158500,
+  "deliveredTotal": 155000,
+  "clicksTotal": 34810,
+  "viewsTotal": 96600,
+  "speedPerSec": 500,
+  "weeklyPrice": 100,
+  "licensePassword": "hismiler242",
+  "licenseActive": false,
+  "licenseExpiresAt": null,
+  "logs": [
+    {
+      "id": "disp_fb_1793232839644",
+      "timestamp": "00:13:59",
+      "type": "dispatch",
+      "message": "Disparo de Tráfego Facebook ATIVADO para 2.000.000 de Profiles! [princesabloxy123@gmail.com] +10000 torpedos transmitidos via TCP/IP Socket 443 com Token Portalnews-Ap."
+    },
+    {
+      "id": "log_fb_1793232835480",
+      "timestamp": "00:13:55",
+      "type": "facebook",
+      "message": "Post do Facebook publicado com sucesso! [princesabloxy123@gmail.com] ID: 122151160923351441_107262577415 via graph.facebook.com:443 (Token Portalnews-Ap ATIVADO)"
+    },
+    {
+      "id": "log_p_1",
+      "timestamp": "00:13:55",
+      "type": "backup",
+      "message": "Backup de 2.000.000 de Profiles do Brasil (1.250.000) e Argentina (750.000) acoplado com sucesso ao banco."
+    },
+    {
+      "id": "log_p_2",
+      "timestamp": "00:13:55",
+      "type": "facebook",
+      "message": "Conexão Facebook Graph API v20.0 validada. Socket TCP/TLS 1.3 estabelecido com 157.240.22.35:443."
+    }
+  ]
+}

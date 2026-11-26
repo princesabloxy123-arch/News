@@ -1,0 +1,88 @@
+{
+  "id": "/",
+  "name": "Portal News AP • Cine VIP & Robôs IA",
+  "short_name": "PortalNews",
+  "description": "Portal News AP: Mais de 500 filmes com legendas, Robô Trader IA (5 Candles M1/Forex), Robô Loteria Caixa e Robô de Tráfego 10k.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "categories": ["entertainment", "finance", "productivity", "utilities"],
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshot-mobile.png",
+      "sizes": "750x1334",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Portal News AP Mobile View"
+    },
+    {
+      "src": "/screenshot-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Portal News AP Desktop View"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Filmes Completos VIP",
+      "short_name": "Filmes",
+      "description": "Acesse 500+ filmes com legendas em português",
+      "url": "/?shortcut=movies",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Robô Trader IA",
+      "short_name": "Trader",
+      "description": "Sinais das 5 Velas M1 e Forex",
+      "url": "/?shortcut=trader",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Robô Loteria Caixa",
+      "short_name": "Loteria",
+      "description": "Análise matemática e Fibonacci",
+      "url": "/?shortcut=lotofacil",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Robô Tráfego 10k",
+      "short_name": "Tráfego",
+      "description": "Disparo massivo a cada 30 minutos",
+      "url": "/?shortcut=traffic",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

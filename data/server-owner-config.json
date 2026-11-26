@@ -1,0 +1,123 @@
+{
+  "pixKey": "330.048.558.44",
+  "pixKeyType": "CPF",
+  "pixName": "PORTAL NEWS AP",
+  "pixCity": "MACAPA",
+  "vipPrice": 19.9,
+  "adminPassword": "hismiler0228",
+  "ownerEmail": "princesabloxy123@gmail.com",
+  "ownerWhatsapp": "5596981153884",
+  "portalUrl": "https://www.portalnews-ap.com.br",
+  "welcomeVideoUrl": "https://youtu.be/rqXs-BZklXk?is=qjV6h9naORRTd5ks",
+  "welcomeVideoTitle": "Vídeo Oficial de Apresentação • Portal News AP",
+  "welcomeVideoDescription": "Assista a apresentação oficial do app Portal News AP. Saiba como acessar a Sala VIP com nossa chave PIX CPF 330.048.558.44, como desbloquear pacotes de 10 filmes e como utilizar o Gerador Inteligente da Lotofácil com Inteligência Artificial.",
+  "welcomeVideoPosition": "top",
+  "termsAccepted": true,
+  "termsAcceptedDate": "22/10/2024",
+  "tradingRobotPrice": 150,
+  "showInstallButton": true,
+  "youtubeChannelUrl": "https://www.youtube.com/@portalnewsap",
+  "youtubeChannelHandle": "@portalnewsap",
+  "youtubeChannelName": "Canal Oficial Portal News AP",
+  "googleConnectedEmail": "princesabloxy123@gmail.com",
+  "visitorCountRange": "1_10",
+  "connectedTradingPlatforms": [
+    {
+      "id": "plat_iqoption",
+      "name": "IQ Option (Web / App Trader)",
+      "category": "iqoption",
+      "url": "https://iqoption.com/pt/trading",
+      "operatingHours": "24/7 (Mercado Aberto + OTC)",
+      "status": "operando",
+      "assetTypes": [
+        "Opções Binárias M1",
+        "Forex",
+        "Cripto OTC",
+        "Ações"
+      ],
+      "isDefault": true,
+      "notes": "Plataforma líder para operações de 1 minuto (M1) com payout de até 95%."
+    },
+    {
+      "id": "plat_mercadopago",
+      "name": "Mercado Pago (App Cripto & Renda)",
+      "category": "mercadopago",
+      "url": "https://www.mercadopago.com.br/criptomoedas",
+      "operatingHours": "24 Horas / Todos os Dias",
+      "status": "conectado",
+      "assetTypes": [
+        "Bitcoin (BTC)",
+        "Ethereum (ETH)",
+        "Solana (SOL)",
+        "USDC"
+      ],
+      "isDefault": true,
+      "notes": "Compra instantânea de cripto sem taxa oculta e com rendimento automático."
+    },
+    {
+      "id": "plat_99pay",
+      "name": "99Pay / App 99 (Cripto & Cashback)",
+      "category": "99pay",
+      "url": "https://99app.com/99pay",
+      "operatingHours": "24 Horas / Todos os Dias",
+      "status": "conectado",
+      "assetTypes": [
+        "Bitcoin (BTC)",
+        "Ethereum (ETH)",
+        "Saldo com Lucro Diário"
+      ],
+      "isDefault": true,
+      "notes": "Compre Bitcoin a partir de R$ 1,00 diretamente pelo app da 99 com cashback."
+    },
+    {
+      "id": "plat_quotex",
+      "name": "Quotex Broker",
+      "category": "quotex",
+      "url": "https://quotex.com",
+      "operatingHours": "24/7 OTC & Câmbio",
+      "status": "operando",
+      "assetTypes": [
+        "Opções M1/M5",
+        "Forex",
+        "Pares Sintéticos"
+      ],
+      "isDefault": true,
+      "notes": "Execução ultrarrápida sem delay para sinais de 1 minuto."
+    },
+    {
+      "id": "plat_binance",
+      "name": "Binance Brasil (Criptos & Alavancagem)",
+      "category": "binance",
+      "url": "https://www.binance.com/pt-BR",
+      "operatingHours": "24/7 Global",
+      "status": "conectado",
+      "assetTypes": [
+        "Cripto Spot",
+        "Futuros Alavancados (5x-20x)",
+        "BTC/BRL"
+      ],
+      "isDefault": true,
+      "notes": "Maior corretora de cripto do mundo com suporte a PIX instantâneo."
+    },
+    {
+      "id": "plat_b3",
+      "name": "B3 Bolsa do Brasil (Ações & Swing Trade)",
+      "category": "b3",
+      "url": "https://www.b3.com.br",
+      "operatingHours": "10:00 às 17:00 (Dias Úteis)",
+      "status": "em_espera",
+      "assetTypes": [
+        "PETR4",
+        "VALE3",
+        "ITUB4",
+        "BBAS3",
+        "MGLU3"
+      ],
+      "isDefault": true,
+      "notes": "Ações brasileiras analisadas pelo robô com projeção de alta e dividendos."
+    }
+  ],
+  "welcomeVideoSize": "medium",
+  "welcomeVideoEnabled": true,
+  "updatedAt": "2026-10-30T17:37:37.238Z"
+}

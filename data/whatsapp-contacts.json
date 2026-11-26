@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ct_1",
+    "name": "Carlos Mendes",
+    "phone": "5596981153517",
+    "category": "cliente_vip",
+    "status": "interessado",
+    "lastMessageSent": "",
+    "notes": "Interessado no Pacote Cinema VIP 1000 Filmes e Robô da Lotofácil.",
+    "createdAt": "2026-10-25T04:56:15.747Z"
+  },
+  {
+    "id": "ct_2",
+    "name": "Juliana Rocha (Macapá)",
+    "phone": "5596991423871",
+    "category": "lead_filmes",
+    "status": "pendente",
+    "lastMessageSent": "",
+    "notes": "Pediu catálogo de filmes e séries dubladas.",
+    "createdAt": "2026-10-25T04:56:15.748Z"
+  },
+  {
+    "id": "ct_3",
+    "name": "Marcos Vinicius",
+    "phone": "5596984210955",
+    "category": "lead_robos",
+    "status": "pendente",
+    "lastMessageSent": "",
+    "notes": "Quer alavancar canal do YouTube para 5.000 inscritos.",
+    "createdAt": "2026-10-25T04:56:15.748Z"
+  },
+  {
+    "id": "ct_4",
+    "name": "Renata Santana",
+    "phone": "5596992031122",
+    "category": "geral",
+    "status": "enviado",
+    "lastMessageSent": "25/10/2026",
+    "notes": "Cliente do Portal News AP.",
+    "createdAt": "2026-10-25T04:56:15.813Z"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.com.portalnewsap.cinevip",
+      "sha256_cert_fingerprints": [
+        "14:6D:E9:CD:07:4B:0F:73:53:EF:42:0C:EB:73:40:F9:0A:EB:86:44:E2:20:82:E0:EC:46:42:A4:44:8F:B6:F4"
+      ]
+    }
+  }
+]

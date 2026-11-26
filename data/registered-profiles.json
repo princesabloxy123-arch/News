@@ -1,0 +1,127 @@
+[
+  {
+    "id": "reg_ig_apprirabet",
+    "username": "apprirabet",
+    "platform": "instagram",
+    "platformName": "Instagram Oficial",
+    "accountEmail": "pricianeoliveira85@gmail.com",
+    "passwordMasked": "•••••••••••• [242254608his]",
+    "profileName": "App RiraBet Oficial",
+    "profileUrl": "https://www.instagram.com/apprirabet",
+    "avatarUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=200&auto=format&fit=crop&q=80",
+    "tokenMasked": "EAGZAVGu...KaxnBQZDZD",
+    "metaApp": "Feed  pt (28804021572625921)",
+    "isConnected": true,
+    "status": "ONLINE - CONECTADO (TLS 1.3)",
+    "role": "Conta Primária Instagram & Feed",
+    "followersCount": 28450,
+    "postsCount": 312,
+    "permissionsGranted": [
+      "instagram_content_publish",
+      "instagram_basic",
+      "instagram_manage_comments",
+      "instagram_manage_engagement",
+      "ads_management",
+      "pages_show_list"
+    ],
+    "toolsEnabled": [
+      "Post Feed 1:1 Quadrado / 4:5 Retrato",
+      "Stories 9:16 Vertical Completo",
+      "Chamada de Seguidor para @apprirabet",
+      "Disparo Humano 2 min / 5 min",
+      "Controle de Cliques & Alcance"
+    ],
+    "registeredAt": "29/10/2026, 00:00:00",
+    "lastPing": "Agora mesmo (graph.instagram.com:443)"
+  },
+  {
+    "id": "reg_fb_priciane",
+    "username": "Priciane Oliveira",
+    "platform": "facebook",
+    "platformName": "Facebook Oficial",
+    "accountEmail": "pricianeoliveira85@gmail.com",
+    "passwordMasked": "•••••••••••• [242254608his]",
+    "profileName": "Priciane Oliveira (Feed  pt)",
+    "profileUrl": "https://facebook.com/pricianeoliveira",
+    "avatarUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80",
+    "tokenMasked": "EAGZAVGu...KaxnBQZDZD",
+    "metaApp": "Feed  pt (28804021572625921)",
+    "isConnected": true,
+    "status": "ONLINE - SESSÃO ATIVA",
+    "role": "Proprietária do Token / Admin",
+    "followersCount": 4920,
+    "postsCount": 145,
+    "permissionsGranted": [
+      "pages_show_list",
+      "pages_read_engagement",
+      "public_profile",
+      "ads_management",
+      "business_management"
+    ],
+    "toolsEnabled": [
+      "Publicação em Página Facebook",
+      "Disparo Duplo Facebook + Instagram",
+      "Campanhas Seguras Meta Ads (act_1653391922588046)"
+    ],
+    "registeredAt": "29/10/2026, 00:00:00",
+    "lastPing": "Agora mesmo (graph.facebook.com:443)"
+  },
+  {
+    "id": "reg_user_carlos",
+    "username": "carlos_portalnews",
+    "platform": "facebook",
+    "platformName": "Portal News AP & Facebook",
+    "accountEmail": "carlosmendes@portalnewsap.com.br",
+    "passwordMasked": "•••••••••••• [admin]",
+    "profileName": "Carlos Mendes da Silva (Fundador)",
+    "profileUrl": "https://www.portalnewsap.com.br",
+    "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80",
+    "tokenMasked": "EAGZAVGu...KaxnBQZDZD",
+    "metaApp": "Feed  pt",
+    "isConnected": true,
+    "status": "ONLINE - SESSÃO ATIVA",
+    "role": "Fundador & Administrador Geral",
+    "followersCount": 115200,
+    "postsCount": 1000,
+    "permissionsGranted": [
+      "Acesso Geral",
+      "Supervisão de Robôs e Filmes"
+    ],
+    "toolsEnabled": [
+      "Acesso a Todos os Módulos",
+      "Painel do Dono",
+      "Liberação de Pacotes VIP"
+    ],
+    "registeredAt": "28/10/2026, 12:00:00",
+    "lastPing": "Agora mesmo (gateway.portalnewsap.com.br)"
+  },
+  {
+    "id": "reg_guest_perfil1",
+    "username": "promocao_vip_brasil",
+    "platform": "instagram",
+    "platformName": "Instagram Convidado / Parceiro",
+    "accountEmail": "contato.parceiro@gmail.com",
+    "passwordMasked": "•••••••••••• [convidado242]",
+    "profileName": "Parceiro Divulgação VIP",
+    "profileUrl": "https://www.instagram.com/promocao_vip_brasil",
+    "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=80",
+    "tokenMasked": "EAGZAVGu...KaxnBQZDZD",
+    "metaApp": "Feed  pt",
+    "isConnected": true,
+    "status": "ONLINE - SESSÃO CONVIDADO",
+    "role": "Parceiro Convidado (Modo Humano)",
+    "followersCount": 12800,
+    "postsCount": 89,
+    "permissionsGranted": [
+      "instagram_content_publish",
+      "public_profile"
+    ],
+    "toolsEnabled": [
+      "Post Feed 1:1 Quadrado",
+      "Compartilhamento de Links",
+      "Modo Humano Seguro"
+    ],
+    "registeredAt": "29/10/2026, 02:15:00",
+    "lastPing": "Há 1 minuto (graph.instagram.com:443)"
+  }
+]
